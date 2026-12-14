@@ -1,0 +1,33 @@
+- [Home](/README.md)
+- [Project](/project/index.md)
+- [Study](/Study_forever/index.md)
+  - [CS](/Study_forever/CS/index.md)
+    - [Artificial Intelligence](/Study_forever/CS/人工智能/index.md)
+      - LLM
+        - [Overview](/Study_forever/CS/人工智能/llm/index.md)
+        - [Reading plan](/Study_forever/CS/人工智能/llm/llm-reading-plan.md)
+      - NLP
+        - [Overview](/Study_forever/CS/人工智能/nlp/index.md)
+        - [Transformer Notes](/Study_forever/CS/人工智能/nlp/transformers-notes.md)
+      - Virtual Personas
+        - [Overview](/Study_forever/CS/人工智能/虚拟人格/index.md)
+      - Dialogue Systems
+        - [Overview](/Study_forever/CS/人工智能/对话系统/index.md)
+      - Memory and Retrieval
+        - [Overview](/Study_forever/CS/人工智能/记忆与检索/index.md)
+      - Affective Computing
+        - [Overview](/Study_forever/CS/人工智能/情感计算/index.md)
+      - Speech Technology
+        - [Overview](/Study_forever/CS/人工智能/语音技术/index.md)
+      - Multimodal Avatars
+        - [Overview](/Study_forever/CS/人工智能/多模态与形象驱动/index.md)
+      - Agents and Tool Use
+        - [Overview](/Study_forever/CS/人工智能/智能体与工具调用/index.md)
+      - Evaluation and Safety
+        - [Overview](/Study_forever/CS/人工智能/评测与安全/index.md)
+      - Engineering and Deployment
+        - [Overview](/Study_forever/CS/人工智能/工程化与部署/index.md)
+  - [English](/Study_forever/英语/index.md)
+  - [Japanese](/Study_forever/日语/index.md)
+  - [Mathematics](/Study_forever/Math/index.md)
+- [Album](/album/index.md)

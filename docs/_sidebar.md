@@ -1,4 +1,5 @@
 - [首页](/README.md)
+- [Project](/project/index.md)
 - [学习](/Study_forever/index.md)
   - [CS](/Study_forever/CS/index.md)
     - [人工智能](/Study_forever/CS/人工智能/index.md)
@@ -30,4 +31,3 @@
   - [日语](/Study_forever/日语/index.md)
   - [数学](/Study_forever/Math/index.md)
 - [相册](/album/index.md)
-- [Project](/project/index.md)
