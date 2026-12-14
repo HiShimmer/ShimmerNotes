@@ -1,7 +1,7 @@
 :root {
   --theme-color: #39796b;
   --color-text: #334155;
-  --content-max-width: 980px;
+  --content-max-width: min(980px, 100%);
   --sidebar-width: 300px;
   --sidebar-bg: #f8fafb;
   --sidebar-border-color: #e7ecef;
@@ -11,7 +11,9 @@
   --sidebar-name-font-weight: 700;
   --sidebar-name-margin: 24px 12px;
   --border-radius: 8px;
-  --navbar-height: 5rem;
+  --navbar-height: 72px;
+  --bar-bg: rgb(247 251 250 / 44%);
+  --bar-line: rgb(57 121 107 / 14%);
 }
 .sidebar { box-sizing: border-box; padding: 20px 18px 32px; }
 .sidebar .app-name { text-align: left; letter-spacing: -0.04em; }
@@ -39,7 +41,27 @@
 .sidebar-nav li.folder.open > a::after,
 .sidebar-nav li.folder.open > p::after { transform: rotate(90deg); }
 .sidebar-nav > ul > li { margin-bottom: 8px; }
-.app-nav { margin: 20px 250px 0 20px; }
+body .app-nav {
+  position: fixed;
+  inset: 0 0 auto auto;
+  width: 100%;
+  height: var(--navbar-height);
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0 12px;
+  /* Docsify reserves space for the GitHub corner. Include both switches too. */
+  padding-inline-end: 274px !important;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  background: var(--bar-bg);
+  backdrop-filter: blur(9px) saturate(135%);
+  border-bottom: 1px solid var(--bar-line);
+}
+body .app-nav:has(.site-welcome) { z-index: 20; }
+body .github-corner { position: fixed; z-index: 51; }
+body .sidebar { z-index: 52; }
+body .sidebar-toggle { z-index: 53; }
 .site-welcome {
   display: flex;
   flex-wrap: wrap;
@@ -47,7 +69,7 @@
   justify-content: flex-end;
   gap: 8px 16px;
   font-size: 13px;
-  color: #73818d;
+  color: #586e77;
 }
 #site-greeting { color: #39796b; font-weight: 600; }
 #site-clock { font-variant-numeric: tabular-nums; white-space: nowrap; }
@@ -118,10 +140,14 @@
 .project-footer b { color: #146958; }
 @media (max-width: 768px) {
   :root { --sidebar-width: min(300px, 85vw); --content-margin-inline: 22px; }
-  .app-nav { margin: 16px 60px 0 16px; }
-  .site-welcome { gap: 4px 10px; font-size: 11px; }
 }
 
+article.markdown-section {
+  box-sizing: border-box;
+  max-width: calc(100% - 2 * var(--content-margin-inline));
+  overflow-wrap: anywhere;
+}
+.markdown-section :is(h1,h2,h3,h4,h5,h6) { scroll-margin-top: calc(var(--navbar-height) + 12px); }
 .markdown-section:has(.project-grid) {
   --inset: clamp(var(--content-margin-inline), 9%, 220px);
   width: 1160px;
@@ -133,14 +159,18 @@
 .project-grid { grid-auto-rows: 1fr; }
 .project-slot { min-height: 195px; border: 1px dashed #c9d9d6; border-radius: 12px; background: #f8fbfa; }
 .site-switches {
-  position: fixed; top: 24px; right: 88px; z-index: 50;
+  position: fixed; top: calc(var(--navbar-height) / 2 - 16px); right: 88px; z-index: 50;
   display: flex; gap: 12px;
+}
+.site-switches::before {
+  content: ""; position: absolute; left: -20px; top: 6px;
+  height: 20px; border-left: 1px solid var(--bar-line);
 }
 .site-switches button {
   position: relative; display: flex; align-items: center; box-sizing: border-box;
   width: 68px; height: 32px; border: 0; border-radius: 24px;
   padding: 3px; cursor: pointer; overflow: hidden;
-  box-shadow: inset 0 1px 4px #162d4426, 0 1px 3px #162d4412;
+  box-shadow: inset 0 0 0 1px #234e4512, inset 0 1px 3px #162d4410;
 }
 .site-switches button:focus-visible { outline: 3px solid #259d8b; outline-offset: 3px; }
 #language { background: #e4eeeb; color: #41615c; font: bold 12px system-ui; }
@@ -153,10 +183,10 @@
 #language[aria-checked=true]::before { transform: translateX(31px); }
 #language[aria-checked=true] span:last-child,
 #language[aria-checked=false] span:first-child { color: white; }
-#theme { background: #83cafa; transition: background .4s; }
+#theme { background: #b6d1d8; transition: background .4s; }
 #theme::before {
-  width: 26px; background: #ffdb62;
-  box-shadow: inset 0 -2px 2px #efad43, 0 0 0 5px #fff3, 0 0 0 11px #fff2;
+  width: 26px; background: #ffe7a3;
+  box-shadow: inset 0 -2px 2px #eec582, 0 0 0 5px #fff3, 0 0 0 11px #fff2;
 }
 #theme i {
   position: absolute; width: 18px; height: 18px; right: -3px; bottom: -2px;
@@ -168,7 +198,7 @@
   content: "✦ ⋆"; position: absolute; color: white; left: 9px; top: 4px;
   font: 15px/1.5 system-ui; transform: translateY(-32px); transition: transform .4s;
 }
-#theme[aria-checked=true] { background: #293862; }
+#theme[aria-checked=true] { background: #384e69; }
 #theme[aria-checked=true] i { transform: translateY(36px); }
 #theme[aria-checked=true]::after { transform: none; }
 #theme[aria-checked=true]::before {
@@ -176,6 +206,8 @@
   box-shadow: inset 7px -3px #c9d2df, 0 0 0 5px #fff2, 0 0 0 11px #fff1;
 }
 :root[data-theme=dark] {
+  --bar-bg: rgb(23 35 48 / 54%);
+  --bar-line: rgb(168 207 219 / 16%);
   color-scheme: dark;
   --color-bg: #151e29; --color-text: #d4dfeb; --strong-color: #f1f6fa;
   --sidebar-bg: #111923; --sidebar-border-color: #2d3b49;
@@ -198,10 +230,21 @@
 [data-theme=dark] :is(.project-heading,.project-footer) { border-color: #344453; }
 [data-theme=dark] section.cover { background: linear-gradient(135deg,#162f37,#272942) !important; color: #edf6ff; }
 @media (max-width: 1050px) {
-  .site-switches { top: 12px; right: 65px; }
-  .app-nav { margin: 43px 65px 0 12px; }
-  .site-welcome { gap: 2px 8px; font-size: 11px; }
+  .site-welcome { gap: 2px 8px; font-size: 12px; }
   .markdown-section:has(.project-grid) { --inset: var(--content-margin-inline); }
+}
+@media (max-width: 930px) {
+  .site-welcome { max-width: 195px; }
+}
+@media (max-width: 795px) {
+  :root { --navbar-height: 88px; }
+  .site-switches { top: 10px; right: 72px; }
+  .site-switches::before { display: none; }
+  body .app-nav { padding-inline-end: 34px !important; padding-bottom: 10px; align-items: flex-end; justify-content: flex-end; }
+  .site-welcome { max-width: none; justify-content: center; font-size: 11px; }
+}
+@media (max-width: 360px) {
+  .site-welcome { gap: 2px 5px; font-size: 10px; }
 }
 @media (max-width: 700px) {
   .project-grid { grid-auto-rows: auto; }
