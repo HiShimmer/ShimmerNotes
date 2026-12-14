@@ -30,3 +30,4 @@
   - [日语](/Study_forever/日语/index.md)
   - [数学](/Study_forever/Math/index.md)
 - [相册](/album/index.md)
+- [Project](/project/index.md)
